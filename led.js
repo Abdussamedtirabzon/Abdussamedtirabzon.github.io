@@ -1,0 +1,59 @@
+/* NEXOVALİS: piksel piksel toplanır, fareyle ve kaydırınca dağılır. Bazı yerler titrer, bazı pikseller patlak. */
+function ledTabela(cv) {
+  const c = cv.getContext('2d'), fare = { x: -999, y: -999 };
+  const durgun = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kayan = !!cv.closest('.hero');
+  let W, H, ara, noktalar = [], tamirBitis = 0;
+  function kur() {
+    W = cv.clientWidth; H = cv.clientHeight;
+    const d = Math.min(devicePixelRatio || 1, 2);
+    cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
+    const g = document.createElement('canvas'); g.width = W; g.height = H;
+    const x = g.getContext('2d', { willReadFrequently: true });
+    x.font = '800 100px Unbounded, sans-serif';
+    const boy = Math.min(W * 90 / x.measureText('NEXOVALİS').width, H * .7);
+    ara = boy < 110 ? 3 : 5;
+    x.font = `800 ${boy}px Unbounded, sans-serif`;
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('NEXOVALİS', W / 2, H / 2);
+    const veri = x.getImageData(0, 0, W, H).data;
+    noktalar = [];
+    for (let j = 0; j < H; j += ara) for (let i = 0; i < W; i += ara)
+      if (veri[(j * W + i) * 4 + 3] > 128) noktalar.push({
+        tx: i, ty: j, vx: 0, vy: 0, r: Math.random(),
+        x: durgun ? i : Math.random() * W, y: durgun ? j : Math.random() * H,
+        ox: (Math.random() - .5) * W, oy: (Math.random() - .4) * H
+      });
+    const bozuk = Array.from({ length: 6 }, () => noktalar[Math.random() * noktalar.length | 0]);
+    for (const n of noktalar) {
+      n.k = bozuk.findIndex(b => Math.hypot(n.tx - b.tx, n.ty - b.ty) < boy * .12);
+      n.patlak = n.k === 0 || n.k === 1 || Math.random() < .03;
+    }
+  }
+  function ciz(t = 0) {
+    if (!durgun) requestAnimationFrame(ciz);
+    if (cv.getBoundingClientRect().bottom < 0) return;
+    const p = kayan && !durgun ? Math.min(1, scrollY / (innerHeight * .8)) : 0;
+    const tamir = Date.now() < tamirBitis;
+    c.clearRect(0, 0, W, H);
+    for (const n of noktalar) {
+      const dx = n.x - fare.x, dy = n.y - fare.y, u = Math.hypot(dx, dy) || 1;
+      if (u < 100) { const f = (100 - u) / 20; n.vx += dx / u * f; n.vy += dy / u * f; }
+      n.vx = (n.vx + (n.tx + n.ox * p - n.x) * .02) * .86;
+      n.vy = (n.vy + (n.ty + n.oy * p - n.y) * .02) * .86;
+      n.x += n.vx; n.y += n.vy;
+      const sonuk = !tamir && (n.patlak || (n.k > 1 && Math.sin(t / 90 + n.k * 7) + Math.sin(t / 37 + n.k) < -.2));
+      c.fillStyle = sonuk ? '#2d2466' : n.r < .05 ? '#FF6B5E' : n.r < .3 ? '#4D7CFF' : '#F2F0FF';
+      c.fillRect(n.x, n.y, ara * .65, ara * .65);
+    }
+  }
+  const tasi = e => { const r = cv.getBoundingClientRect(); fare.x = e.clientX - r.left; fare.y = e.clientY - r.top; };
+  const birak = e => { if (e.pointerType === 'touch') fare.x = fare.y = -999; };
+  addEventListener('pointermove', tasi);
+  addEventListener('pointerdown', tasi);
+  addEventListener('pointerup', birak);
+  addEventListener('pointercancel', birak);
+  addEventListener('resize', () => { if (W && cv.clientWidth !== W) { kur(); if (durgun) ciz(); } });
+  document.fonts.load('800 100px Unbounded', 'NEXOVALİS').finally(() => { kur(); ciz(); });
+  return { onar() { tamirBitis = Date.now() + 6000; if (durgun) { ciz(); setTimeout(ciz, 6100); } } };
+}
