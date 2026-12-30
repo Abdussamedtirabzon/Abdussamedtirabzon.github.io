@@ -1,17 +1,161 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammed Abdussamed Tırabzon </title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXOVALİS | Muhammed Abdussamed Tırabzon</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Manrope:wght@400;600&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:clip;color:#F2F0FF;font:15px/1.6 Manrope,system-ui,sans-serif;background:radial-gradient(90vw 70vh at 80% 10%,#2a1a7a,transparent),radial-gradient(60vw 60vh at 0 100%,#4a1540,transparent),#070222}
+body>canvas{position:fixed;inset:0}
+.hero{height:190vh}
+.sahne{position:sticky;top:0;height:100vh;height:100svh}
+.sahne canvas{display:block;width:100%;height:100%}
+.sahne p{position:absolute;left:0;right:0;bottom:8vh;text-align:center;color:#c9c4f0}
+.masaustu{position:relative;height:100vh;height:100svh;overflow:hidden}
+:focus-visible{outline:2px solid #FF6B5E}
+.ad{position:absolute;left:5vw;top:8vh;width:min(660px,90vw);pointer-events:none}
+h1{font:800 clamp(1.05rem,2vw,1.6rem)/1.3 Unbounded,sans-serif}
+.ad p{margin-top:16px;max-width:420px;color:#c9c4f0}
+.pencere{position:absolute;display:none;flex-direction:column;width:min(520px,92vw);max-height:68dvh;overflow:hidden;background:#120a38ee;border:1px solid #ffffff26;border-radius:14px;box-shadow:0 30px 80px #000a;backdrop-filter:blur(18px)}
+.pencere.acik{display:flex;animation:ac .25s ease-out}
+@keyframes ac{from{opacity:0;scale:.9}}
+.pencere header{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 16px;background:#ffffff12;font-weight:600;cursor:grab;touch-action:none;user-select:none}
+header button{width:26px;height:26px;border:0;border-radius:50%;background:#FF6B5E;color:#070222;cursor:pointer}
+.ic{padding:20px;overflow:auto}
+.ic p{margin-bottom:12px}
+.ic h2{font-size:1rem;margin:14px 0 8px;color:#9db4ff}
+.ic ul{padding-left:18px}
+.ic img{width:110px;height:110px;object-fit:cover;border-radius:50%;margin-bottom:14px}
+.dosya{display:block;padding:14px;margin-bottom:10px;border:1px solid #ffffff26;border-radius:12px;color:inherit;text-decoration:none}
+.dosya:hover{border-color:#4D7CFF;background:#4D7CFF26}
+.et{display:inline-block;border:1px solid #4D7CFF88;border-radius:99px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}
+#hakkimda{left:8vw;top:12vh}#projeler{left:22vw;top:20vh}#yetenekler{left:34vw;top:14vh}
+#terminal{left:max(16px,100vw - 590px);top:24vh}
+#terminal .ic,#giris{font:13px/1.6 'JetBrains Mono',monospace}
+#terminal .ic{height:330px}
+#cikti{white-space:pre-wrap;overflow-wrap:anywhere}
+.satir{display:flex;gap:8px;color:#6ee7a8}
+#giris{flex:1;min-width:0;background:none;border:0;outline:0;color:#F2F0FF}
+nav{position:absolute;z-index:9999;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;translate:-50%;display:flex;gap:4px;padding:6px;border-radius:18px;background:#160e45f2;border:1px solid #ffffff2b}
+nav button,nav a{display:grid;justify-items:center;min-width:clamp(62px,8vw,84px);padding:6px 4px;border:0;border-radius:12px;background:none;color:#F2F0FF;font:600 .7rem Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:.2s}
+nav b{font:800 1.1rem 'JetBrains Mono',monospace}
+nav button:hover,nav a:hover{background:#ffffff1f;translate:0 -6px}
+nav .on{box-shadow:inset 0 -3px #4D7CFF}
+@media(max-width:700px){.ad{top:4vh}.pencere{left:8px!important;top:auto!important;bottom:88px;width:calc(100vw - 16px);max-height:52dvh}}
+</style>
 </head>
 <body>
+<canvas aria-hidden="true"></canvas>
+<header class="hero"><div class="sahne"><canvas id="led" role="img" aria-label="NEXOVALİS"></canvas><p>Aşağı kaydır</p></div></header>
+<main class="masaustu">
+<div class="ad"><h1 id="ad"></h1><p id="slogan"></p></div>
+<section class="pencere" id="hakkimda"><header>Hakkımda<button aria-label="Kapat">×</button></header><div class="ic"></div></section>
+<section class="pencere" id="projeler"><header>Projeler<button aria-label="Kapat">×</button></header><div class="ic"></div></section>
+<section class="pencere" id="yetenekler"><header>Yetenekler<button aria-label="Kapat">×</button></header><div class="ic"></div></section>
+<section class="pencere" id="terminal"><header>Terminal<button aria-label="Kapat">×</button></header><div class="ic"><div id="cikti">help yazarak komutları görebilirsin.
+</div><div class="satir">$<input id="giris" aria-label="Komut" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div></section>
+<nav>
+<button data-ac="hakkimda"><b>◉</b>Hakkımda</button>
+<button data-ac="projeler"><b>▤</b>Projeler</button>
+<button data-ac="yetenekler"><b>⚙</b>Yetenekler</button>
+<button data-ac="terminal"><b>&gt;_</b>Terminal</button>
+<a href="links.html"><b>@</b>İletişim</a>
+</nav>
+</main>
+<script src="bilgiler.js"></script>
+<script src="led.js"></script>
+<script>
+const $ = s => document.querySelector(s), ic = id => $(`#${id} .ic`);
+$('#ad').textContent = BEN.adSoyad;
+$('#slogan').textContent = BEN.slogan;
+const tabela = ledTabela($('#led'));
+ic('hakkimda').innerHTML = `<img src="${BEN.foto}" alt="" onerror="this.remove()">` + BEN.hakkimda.map(p => `<p>${p}</p>`).join('') + '<h2>Topluluk ve eğitim</h2><ul>' + BEN.deneyim.map(d => `<li>${d}</li>`).join('') + '</ul>';
+ic('projeler').innerHTML = BEN.projeler.map(p => `<a class="dosya" href="${p.link}" target="_blank" rel="noopener"><b>${p.ad}</b> <span class="et">${p.dil}</span><br>${p.aciklama}</a>`).join('');
+ic('yetenekler').innerHTML = Object.entries(BEN.yetenekler).map(([k, v]) => `<h2>${k}</h2>` + v.map(x => `<span class="et">${x}</span>`).join('')).join('');
 
+let z = 10;
+const isaretle = () => document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', $('#' + b.dataset.ac).classList.contains('acik')));
+function ac(id) { const p = $('#' + id); p.classList.add('acik'); p.style.zIndex = ++z; isaretle(); }
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => ac(b.dataset.ac));
+document.querySelectorAll('.pencere').forEach(p => {
+  const h = p.querySelector('header');
+  h.querySelector('button').onclick = () => { p.classList.remove('acik'); isaretle(); };
+  p.onpointerdown = () => p.style.zIndex = ++z;
+  h.onpointerdown = e => {
+    if (e.target.tagName === 'BUTTON' || innerWidth <= 700) return;
+    const dx = e.clientX - p.offsetLeft, dy = e.clientY - p.offsetTop;
+    h.setPointerCapture(e.pointerId);
+    h.onpointermove = m => {
+      p.style.left = Math.max(0, Math.min(innerWidth - 100, m.clientX - dx)) + 'px';
+      p.style.top = Math.max(0, Math.min(innerHeight - 130, m.clientY - dy)) + 'px';
+    };
+    h.onpointerup = h.onpointercancel = () => h.onpointermove = null;
+  };
+});
 
-    <h1 style="color: #ffffff;">Wellcome to My Website</h1>
+const cikti = $('#cikti'), giris = $('#giris');
+const yaz = t => { cikti.textContent += t + '\n'; ic('terminal').scrollTop = 1e6; };
+const pencereAc = id => () => { ac(id); return 'Açılıyor...'; };
+const komutlar = {
+  help: () => 'whoami, nmap muhammed, neofetch, hakkimda, projeler, yetenekler, iletisim, esp32, lehimle, clear',
+  whoami: () => BEN.adSoyad,
+  'nmap muhammed': () => 'PORT      STATE  SERVICE\n22/tcp    open   linux\n80/tcp    open   web-güvenliği\n443/tcp   open   ai-red-team\n2376/tcp  open   docker\n\nNmap done: 1 host up',
+  neofetch: () => 'OS: Fedora Linux\nDE: KDE Plasma\nOkul: Yalova Üniversitesi\nOdak: web güvenliği, AI red team',
+  hakkimda: pencereAc('hakkimda'),
+  projeler: pencereAc('projeler'),
+  yetenekler: pencereAc('yetenekler'),
+  iletisim: () => { location.href = 'links.html'; return 'Bağlantılar açılıyor...'; },
+  esp32: () => 'rst:0x1 (POWERON_RESET)\nModüller bağlanıyor... hazır.',
+  lehimle: () => { tabela.onar(); scrollTo({ top: 0, behavior: 'smooth' }); return 'Patlak ledler onarılıyor...'; },
+  sudo: () => 'Güzel deneme. Yetkin yok.'
+};
+function calistir(k) {
+  yaz('$ ' + k);
+  k = k.trim().toLowerCase();
+  if (k === 'clear') cikti.textContent = '';
+  else if (k) yaz(Object.hasOwn(komutlar, k) ? komutlar[k]() : 'Komut bulunamadı. help yaz.');
+}
+giris.onkeydown = e => { if (e.key === 'Enter') { calistir(giris.value); giris.value = ''; } };
 
-    
+ac('terminal');
+const demo = 'nmap muhammed';
+let i = 0;
+const t = setInterval(() => {
+  giris.value = demo.slice(0, ++i);
+  if (i === demo.length) { clearInterval(t); calistir(demo); giris.value = ''; }
+}, 110);
+giris.onfocus = () => { clearInterval(t); giris.value = ''; };
+
+const cv = $('canvas'), c = cv.getContext('2d'), f = { x: -999, y: -999 };
+const dur = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let N;
+function kur() {
+  cv.width = innerWidth; cv.height = innerHeight;
+  N = Array.from({ length: innerWidth < 700 ? 40 : 95 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, a: Math.random() - .5, b: Math.random() - .5 }));
+}
+function bag(p, q, m) {
+  const u = Math.hypot(p.x - q.x, p.y - q.y);
+  if (u >= m) return;
+  c.strokeStyle = `rgba(125,150,255,${(1 - u / m) * .6})`;
+  c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke();
+}
+function ciz() {
+  c.clearRect(0, 0, cv.width, cv.height);
+  c.fillStyle = '#F2F0FF';
+  N.forEach((p, n) => {
+    p.x = (p.x + p.a * .5 + cv.width) % cv.width;
+    p.y = (p.y + p.b * .5 + cv.height) % cv.height;
+    c.fillRect(p.x, p.y, 2, 2);
+    for (let j = n + 1; j < N.length; j++) bag(p, N[j], 130);
+    bag(p, f, 220);
+  });
+  if (!dur) requestAnimationFrame(ciz);
+}
+onpointermove = e => { f.x = e.clientX; f.y = e.clientY; };
+onresize = () => { if (innerWidth !== cv.width) { kur(); if (dur) ciz(); } };
+kur(); ciz();
+</script>
 </body>
 </html>
- 
