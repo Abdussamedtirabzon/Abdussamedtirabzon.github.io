@@ -31,6 +31,7 @@ const BEN = {
     "Pratik": ["PortSwigger Academy", "Hack The Box", "TryHackMe"]
   },
   projeler: [
+    { ad: "Siber Arşiv (Writeups)", dil: "Canlı site", aciklama: "CTF ve lab çözümlerim.", link: "https://writeups.nexovalis.tech" },
     { ad: "Dantel Pano", dil: "QML", aciklama: "KDE Plasma 6 için tutup çekilebilen dantel süsü ve pano kartları. Deneysel.", link: "https://github.com/Abdussamedtirabzon/dantel-pano" },
     { ad: "byedpi-turkey-fedora", dil: "Shell, fork", aciklama: "Fedora düzeltmesi: yeniden başlatma ve ağ değişiminde internet kesilmesini giderdim.", link: "https://github.com/Abdussamedtirabzon/byedpi-turkey-fedora" },
     { ad: "Siber Akademi", dil: "PHP", aciklama: "Siber güvenlik eğitimlerini interaktif sunan web eğitim platformu.", link: "https://github.com/Abdussamedtirabzon/Siber_Akademi" },
