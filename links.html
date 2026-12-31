@@ -2,73 +2,83 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEXOVALİS | Bağlantılar</title>
+<title>Nexovalis | İletişim</title>
+<meta name="description" content="Muhammed Abdussamed Tırabzon (Nexovalis): Yalova Üniversitesi Bilgisayar Programcılığı öğrencisi. Siber güvenlik, web güvenliği, AI red team, Linux ve açık kaynak.">
+<link rel="canonical" href="https://nexovalis.tech/links.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Nexovalis | İletişim">
+<meta property="og:description" content="Muhammed Abdussamed Tırabzon (Nexovalis): Yalova Üniversitesi Bilgisayar Programcılığı öğrencisi. Siber güvenlik, web güvenliği, AI red team, Linux ve açık kaynak.">
+<meta property="og:url" content="https://nexovalis.tech/links.html">
+<meta property="og:image" content="https://nexovalis.tech/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;padding:20px 16px 56px;background:#070222;color:#F2F0FF;font:15px/1.5 Manrope,system-ui,sans-serif}
-main{max-width:600px;margin:0 auto}
+body{min-height:100vh;padding:18px 16px 56px;color:#F2F0FF;font:15px/1.5 Manrope,system-ui,sans-serif;background:radial-gradient(90vw 60vh at 80% 0,#2a1a7a,transparent),#070222}
+main{max-width:860px;margin:0 auto}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid #FF6B5E}
-canvas{display:block;width:100%;aspect-ratio:53/12;margin:28px 0 8px}
-h1{font-size:1rem;font-weight:600;text-align:center;color:#c9c4f0;margin-bottom:24px}
-.postalar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
-.posta{padding:18px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff1f;overflow-wrap:anywhere}
-.posta p{margin:4px 0 14px;opacity:.75}
-.posta a,.posta button{display:inline-block;font:600 .85rem Manrope,sans-serif;padding:7px 13px;margin:0 8px 4px 0;border-radius:99px;border:1px solid #ffffff40;background:none;color:inherit;cursor:pointer}
-.kart{margin-top:24px;padding:10px 0;border-radius:18px;background:#10134a;border:1px solid #4D7CFF66}
-.kart a,.kart button{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:56px 40px 1fr;align-items:center;padding:12px 16px 12px 0}
-.kart i{justify-self:center;width:20px;height:20px;border-radius:50%;background:#070222;border:4px solid #d9a94a;transition:.2s}
-.kart u{height:3px;background:#d9a94a55;transition:.2s}
-.kart span{padding-left:14px;min-width:0}
-strong{display:block;font:800 1.35rem Unbounded,sans-serif}
-small{opacity:.65;overflow-wrap:anywhere}
-.kart button:hover i,.kart a:hover i,.kart a:focus-visible i{border-color:var(--r);box-shadow:0 0 14px var(--r)}
-.kart button:hover u,.kart a:hover u,.kart a:focus-visible u{background:var(--r);box-shadow:0 0 10px var(--r)}
-h2{font:800 1rem Unbounded,sans-serif;margin:32px 0 8px}
-.don{display:inline-flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:99px;background:#10134a;border:1px solid #4D7CFF66;font-weight:600;transition:.25s}
-.don b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#4D7CFF;color:#070222;font-size:1.1rem;transition:.25s}
-.don:hover,.don:focus-visible{border-color:#4D7CFF;box-shadow:0 0 22px #4D7CFF80}
-.don:hover b{translate:-4px 0}
+.don{display:inline-block;padding:9px 18px;border-radius:99px;border:1px solid #4D7CFF88;font-weight:600}
+.don:hover{background:#4D7CFF;color:#070222}
+canvas{display:block;width:100%;height:clamp(150px,34vh,320px)}
+h1,h2{font-size:.95rem;font-weight:600;text-align:center;color:#c9c4f0}
+h2{margin-top:32px}
+.posta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 30px}
+.posta div{display:flex;border-radius:99px;background:#F2F0FF}
+.posta button{border:0;background:none;color:#070222;font:600 .9rem Manrope,sans-serif;padding:13px 18px;cursor:pointer}
+.posta button+button{border-left:1px solid #07022233}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ag a{display:flex;align-items:flex-end;min-height:120px;padding:16px;border-radius:20px;background:#ffffff0d;border-bottom:4px solid var(--r);font:800 clamp(1rem,2.6vw,1.6rem) Unbounded,sans-serif;transition:.25s}
+.ag a:hover,.ag a:focus-visible{background:var(--r);color:#070222;translate:0 -5px}
+.oyun{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
+.oyun>*{border:1px solid var(--r);border-radius:99px;padding:10px 18px;background:none;color:inherit;font:600 .9rem Manrope,sans-serif;cursor:pointer}
+.oyun>:hover{background:var(--r);color:#070222}
+@media(max-width:600px){.ag{grid-template-columns:repeat(2,1fr)}.ag a{min-height:92px}}
 </style>
 </head>
 <body>
 <main>
-  <a class="don" href="index.html"><b aria-hidden="true">←</b>Ana sayfaya dön</a>
-  <canvas id="led" role="img" aria-label="NEXOVALİS"></canvas>
-  <h1 id="ad"></h1>
-  <div class="postalar" id="postalar"></div>
-  <nav class="kart" id="ag"></nav>
+  <a class="don" href="index.html">← Ana sayfaya dön</a>
+  <canvas id="led" aria-hidden="true"></canvas>
+  <h1>Nexovalis ile iletişime geç</h1>
+  <div class="posta" id="posta"></div>
+  <nav class="ag" id="ag"></nav>
   <h2>Oyun ve sohbet</h2>
-  <nav class="kart" id="oyun"></nav>
+  <nav class="oyun" id="oyun"></nav>
 </main>
 <script src="bilgiler.js"></script>
 <script src="led.js"></script>
 <script>
 const el = id => document.getElementById(id);
-ledTabela(el('led'));
-el('ad').textContent = BEN.adSoyad;
-for (const [tur, adres] of Object.entries(BEN.epostalar)) {
-  const d = document.createElement('div');
-  d.className = 'posta';
-  d.innerHTML = `<b>${tur}</b><p>${adres}</p><a href="mailto:${adres}">E-posta gönder</a><button>Kopyala</button>`;
-  const b = d.querySelector('button');
-  b.onclick = () => navigator.clipboard.writeText(adres).then(() => b.textContent = 'Kopyalandı', () => b.textContent = 'Kopyalanamadı');
-  el('postalar').append(d);
-}
-const renk = ['#F2F0FF', '#9b7bff', '#4D7CFF', '#6ee7a8', '#58a6ff', '#ff5fa2'];
-Object.entries(BEN.baglantilar).forEach(([ad, url], i) => el('ag').insertAdjacentHTML('beforeend',
-  `<a href="${url}" target="_blank" rel="noopener" style="--r:${renk[i % renk.length]}"><i></i><u></u><span><strong>${ad}</strong><small>${url.replace('https://', '')}</small></span></a>`));
-Object.entries(BEN.oyun).forEach(([ad, v], i) => {
+const led = ledTabela(el('led'), 'İLETİŞİM');
+const renkler = ['#F2F0FF', '#9b7bff', '#4D7CFF', '#6ee7a8', '#58a6ff', '#ff5fa2'];
+function ekle(kutu, ad, v, i) {
   const link = v.startsWith('https://');
   const s = document.createElement(link ? 'a' : 'button');
-  if (link) { s.href = v; s.target = '_blank'; s.rel = 'noopener'; }
-  s.style.setProperty('--r', renk[(i + 2) % renk.length]);
-  s.innerHTML = `<i></i><u></u><span><strong>${ad}</strong><small>${link ? 'Profili aç' : v + ' (kopyalamak için dokun)'}</small></span>`;
-  if (!link) s.onclick = () => navigator.clipboard.writeText(v).then(() => s.querySelector('small').textContent = v + ' kopyalandı');
-  el('oyun').append(s);
-});
+  s.textContent = ad;
+  if (link) { s.href = v; s.target = '_blank'; s.rel = 'me noopener'; }
+  else s.onclick = () => navigator.clipboard.writeText(v).then(() => s.textContent = v + ' kopyalandı');
+  const r = renkler[i % renkler.length];
+  s.style.setProperty('--r', r);
+  const goster = () => led.yaz(ad === 'Web sitem' ? 'NEXOVALİS' : ad.toUpperCase(), r);
+  const don = () => led.yaz('İLETİŞİM');
+  s.onpointerenter = s.onfocus = goster;
+  s.onpointerleave = s.onblur = don;
+  el(kutu).append(s);
+}
+Object.entries(BEN.baglantilar).forEach(([ad, v], i) => ekle('ag', ad, v, i));
+Object.entries(BEN.oyun).forEach(([ad, v], i) => ekle('oyun', ad, v, i + 1));
+for (const [tur, gizli] of Object.entries(BEN.epostalar)) {
+  const coz = () => atob([...gizli].reverse().join(''));
+  const d = document.createElement('div');
+  d.innerHTML = `<button type="button">${tur} adresime yaz</button><button type="button">Kopyala</button>`;
+  const [yazBtn, kopya] = d.children;
+  yazBtn.onclick = () => { location.href = 'mailto:' + coz(); };
+  kopya.onclick = () => navigator.clipboard.writeText(coz()).then(() => kopya.textContent = 'Kopyalandı', () => kopya.textContent = 'Kopyalanamadı');
+  el('posta').append(d);
+}
 </script>
 </body>
 </html>

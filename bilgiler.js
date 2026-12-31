@@ -39,7 +39,7 @@ const BEN = {
     { ad: "Bayrak Tahmin Oyunu", dil: "Flutter", aciklama: "Bayraktan ülke tahmin etme oyunu.", link: "https://github.com/Abdussamedtirabzon/bayrak-tahmin-oyunu" },
     { ad: "Ramazan Pro", dil: "HTML", aciklama: "Tek sayfalık Ramazan şablonu.", link: "https://github.com/Abdussamedtirabzon/ramazan_sablon" }
   ],
-  epostalar: { "Gmail": "abdussamedtirabzon1@gmail.com", "Proton Mail": "abdussamedtirabzon@protonmail.com" },
+  epostalar: { "Gmail": "=02bj5CbpFWbnBUMu9meiFmcpRHZl1WYzNXdkJWY", "Proton Mail": "t92YuwWah1mbvR3byBHQu9meiFmcpRHZl1WYzNXdkJWY" },
   baglantilar: {
     "X": "https://x.com/abdussamed_6i1",
     "GitHub": "https://github.com/Abdussamedtirabzon",

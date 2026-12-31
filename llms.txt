@@ -1,0 +1,26 @@
+# Nexovalis
+
+> Muhammed Abdussamed Tırabzon (Nexovalis): Yalova Üniversitesi Bilgisayar Programcılığı öğrencisi. Siber güvenlik, web güvenliği, AI red team, Linux ve açık kaynak.
+
+## Hakkında
+Yalova Üniversitesi Bilgisayar Programcılığı öğrencisiyim. Derslerim bitti, zorunlu staj aşamasındayım.
+Docker ve Kubernetes güvenliğiyle başladım, biraz SOC tarafına baktım, şimdi web güvenliği ve AI red team üzerine yoğunlaşıyorum.
+Fedora KDE kullanıyorum, Linux ve açık kaynağı seviyorum.
+Bir de ESP32'ye modül bağlayıp küçük gömülü sistem projeleri yapıyorum.
+
+## Projeler
+- [Dantel Pano](https://github.com/Abdussamedtirabzon/dantel-pano): KDE Plasma 6 için tutup çekilebilen dantel süsü ve pano kartları. Deneysel.
+- [byedpi-turkey-fedora](https://github.com/Abdussamedtirabzon/byedpi-turkey-fedora): Fedora düzeltmesi: yeniden başlatma ve ağ değişiminde internet kesilmesini giderdim.
+- [Siber Akademi](https://github.com/Abdussamedtirabzon/Siber_Akademi): Siber güvenlik eğitimlerini interaktif sunan web eğitim platformu.
+- [IT Yönetim Sistemi](https://github.com/Abdussamedtirabzon/ITyonetimSistemi): BT varlıklarını yönetmek için CyberAsset API’si.
+- [YouTube Downloader](https://github.com/Abdussamedtirabzon/Youtube_Downloader): Video indirici. Yapay zekâ yardımıyla yazdım.
+- [Bayrak Tahmin Oyunu](https://github.com/Abdussamedtirabzon/bayrak-tahmin-oyunu): Bayraktan ülke tahmin etme oyunu.
+- [Ramazan Pro](https://github.com/Abdussamedtirabzon/ramazan_sablon): Tek sayfalık Ramazan şablonu.
+
+## Bağlantılar
+- [X](https://x.com/abdussamed_6i1)
+- [GitHub](https://github.com/Abdussamedtirabzon)
+- [Web sitem](https://nexovalis.tech)
+- [Medium](https://medium.com/@Abdussamedtirabzon)
+- [LinkedIn](https://www.linkedin.com/in/muhammed-abdussamed-t-7392b4335)
+- [Instagram](https://instagram.com/_abdussamed_tirabzon_)
